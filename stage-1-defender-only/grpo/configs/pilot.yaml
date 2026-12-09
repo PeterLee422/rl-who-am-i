@@ -1,0 +1,20 @@
+# Shared by A100 training and its before/after evaluations.
+game:
+  max_attempts: 5
+  context_length: 32768
+  max_new_tokens: 16384
+  seed: 42
+
+train:
+  turn_bonus: 0.1
+  steps: 10
+  group_size: 4
+  rank: 8
+  lora_alpha_multiplier: 2
+  target_modules: '.*language_model\.layers\.\d+\.mlp\.(gate_proj|up_proj|down_proj)'
+  learning_rate: 1.0e-5
+  save_steps: 1
+
+evaluation:
+  split: validation
+  repeats: 1

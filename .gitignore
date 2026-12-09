@@ -1,0 +1,32 @@
+# Python 실행 및 가상환경
+__pycache__/
+*.py[cod]
+.venv/
+.venv-grpo/
+
+# 테스트 및 분석 캐시
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# 패키지 빌드 결과
+build/
+dist/
+*.egg-info/
+
+# 로컬 환경 설정과 운영체제 파일
+.env
+.env.local
+.DS_Store
+Thumbs.db
+
+# Stage 1 GPU runs and local W&B data
+stage-1-defender-only/runs/
+wandb/
+stage-1-defender-only/grpo/outputs/*
+!stage-1-defender-only/grpo/outputs/.gitkeep
+stage-1-defender-only/grpo/records/*
+!stage-1-defender-only/grpo/records/.gitkeep

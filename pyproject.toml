@@ -1,0 +1,16 @@
+[project]
+name = "rl-who-am-i"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+keyword-knowledge = ["filelock>=3,<4", "langchain-ollama>=1,<2"]
+rag = [
+    "kiwipiepy>=0.25.1",
+]
+environment-test = [
+    "langgraph>=1,<2",
+]

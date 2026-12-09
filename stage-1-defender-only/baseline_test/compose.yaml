@@ -1,0 +1,24 @@
+name: stage1-mac
+
+services:
+  baseline:
+    image: ghcr.io/astral-sh/uv:0.13.12-python3.12-trixie-slim
+    working_dir: /app/stage-1-defender-only
+    environment:
+      UV_PROJECT_ENVIRONMENT: /opt/stage1-venv
+      UV_LINK_MODE: copy
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ../../pyproject.toml:/app/pyproject.toml:ro
+      - ../../uv.lock:/app/uv.lock:ro
+      - ../../README.md:/app/README.md:ro
+      - ../../rag-based-test:/app/rag-based-test:ro
+      - ..:/app/stage-1-defender-only:ro
+      - ../baseline-results-mac:/results
+      - venv:/opt/stage1-venv
+      - uv-cache:/root/.cache/uv
+    entrypoint: [uv, run, --locked, --extra, rag, --extra, environment-test, python, -m, baseline_test.run_baseline, --base-url, "http://host.docker.internal:11434", --require-full-gpu, --stream, --max-attempts, "5", --output-dir, /results/metal]
+
+volumes:
+  venv:
+  uv-cache:
